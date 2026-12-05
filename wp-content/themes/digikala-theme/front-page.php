@@ -62,13 +62,13 @@ get_template_part(
     'template-parts/components/product-carousel/product-carousel',
     null,
     [
-        'id'    => 'amazing-products',
+        'id'    => 'music-amazing-products',
 
         'class' => 'mb-4',
 
         'data'  => [
 
-            'title'      => __('Amazing Deals', 'octo'),
+            'title'      => __('Music Deals', 'octo'),
 
             'category'   => 'Music',
 
