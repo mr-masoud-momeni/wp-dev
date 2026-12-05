@@ -14,10 +14,11 @@ function octo_filter_archive_products($query)
         return;
     }
 
-    if (
-        !isset($_GET['sale']) ||
-        '1' !== sanitize_text_field(wp_unslash($_GET['sale']))
-    ) {
+    $sale_filter = isset($_GET['sale']) && is_scalar($_GET['sale'])
+        ? sanitize_text_field(wp_unslash($_GET['sale']))
+        : '';
+
+    if ('1' !== $sale_filter) {
         return;
     }
 
