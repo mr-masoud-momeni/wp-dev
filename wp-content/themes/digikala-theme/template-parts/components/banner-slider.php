@@ -123,7 +123,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                         <?php echo $index === 0 ? 'aria-current="true"' : ''; ?>
 
-                        aria-label="Slide <?php echo esc_attr($index + 1); ?>">
+                        aria-label="اسلاید شماره <?php echo esc_attr($index + 1); ?>">
 
                     </button>
 
@@ -214,7 +214,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                 <span class="visually-hidden">
 
-                    Previous
+                    قبلی
 
                 </span>
 
@@ -234,7 +234,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                 <span class="visually-hidden">
 
-                    Next
+                    بعدی
 
                 </span>
 
