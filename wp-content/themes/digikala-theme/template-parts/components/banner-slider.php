@@ -43,7 +43,13 @@ if (empty($slider['items'])) {
 }
 
 $settings = $slider['settings'];
-$items    = $slider['items'];
+$items    = array_values(array_filter($slider['items'], static function ($item) {
+    return !empty($item['desktop_image']);
+}));
+
+if (empty($items)) {
+    return;
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -147,9 +153,6 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                 $banner_target = ($item['target'] ?? '_self') === '_blank' ? '_blank' : '_self';
 
-                if (empty($desktop_image)) {
-                    continue;
-                }
 
             ?>
 
