@@ -10,17 +10,17 @@ if (!defined('ABSPATH')) {
 function octo_register_banner_post_type()
 {
     $labels = [
-        'name'               => 'Banners',
-        'singular_name'      => 'Banner',
-        'menu_name'          => 'Banners',
-        'add_new'            => 'Add Banner',
-        'add_new_item'       => 'Add New Banner',
-        'edit_item'          => 'Edit Banner',
-        'new_item'           => 'New Banner',
-        'view_item'          => 'View Banner',
-        'search_items'       => 'Search Banner',
-        'not_found'          => 'No banners found',
-        'not_found_in_trash' => 'No banners found in trash',
+        'name'               => 'بنرها',
+        'singular_name'      => 'بنر',
+        'menu_name'          => 'بنرها',
+        'add_new'            => 'افزودن بنر',
+        'add_new_item'       => 'افزودن بنر جدید',
+        'edit_item'          => 'ویرایش بنر',
+        'new_item'           => 'بنر جدید',
+        'view_item'          => 'مشاهده بنر',
+        'search_items'       => 'جست‌وجوی بنر',
+        'not_found'          => 'هیچ بنری پیدا نشد',
+        'not_found_in_trash' => 'بنری در زباله‌دان پیدا نشد',
     ];
 
     register_post_type('banner', [
@@ -69,7 +69,7 @@ function octo_register_banner_taxonomy()
         'banner',
         [
 
-            'label' => 'Banner Groups',
+            'label' => 'گروه‌های بنر',
 
             'public' => false,
 

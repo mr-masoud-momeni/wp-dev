@@ -56,20 +56,19 @@ add_action(
 function octo_save_menu_custom_fields($menu_id, $menu_item_db_id)
 {
 
-    if (isset($_POST['octo_mega_menu_slug'][$menu_item_db_id])) {
-
-        update_post_meta(
-
-            $menu_item_db_id,
-
-            '_octo_mega_menu_slug',
-
-            sanitize_text_field(
-                $_POST['octo_mega_menu_slug'][$menu_item_db_id]
-            )
-
-        );
+    if (!current_user_can('edit_theme_options')) {
+        return;
     }
+
+    if (!isset($_POST['octo_mega_menu_slug'][$menu_item_db_id])) {
+        return;
+    }
+
+    update_post_meta(
+        $menu_item_db_id,
+        '_octo_mega_menu_slug',
+        sanitize_title(wp_unslash($_POST['octo_mega_menu_slug'][$menu_item_db_id]))
+    );
 }
 
 add_action(

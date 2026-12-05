@@ -4,90 +4,51 @@ defined('ABSPATH') || exit;
 
 global $product;
 
-/*
-|--------------------------------------------------------------------------
-| Support both WooCommerce loop and custom components
-|--------------------------------------------------------------------------
-*/
-
 $product = $args['product'] ?? $product ?? null;
 
 if (!$product instanceof WC_Product) {
     return;
 }
 
-$image_id      = $product->get_image_id();
-$image         = wp_get_attachment_image($image_id, 'woocommerce_thumbnail', false, [
-    'class' => 'img-fluid'
-]);
-
-$title         = $product->get_name();
-$permalink     = $product->get_permalink();
-
-$regular_price = (float) $product->get_regular_price();
-$sale_price    = (float) $product->get_sale_price();
+$title     = $product->get_name();
+$permalink = $product->get_permalink();
+$image     = $product->get_image('woocommerce_thumbnail', ['class' => 'img-fluid']);
+$price_html = $product->get_price_html();
 
 $discount = 0;
 
-if ($regular_price > 0 && $sale_price > 0) {
-    $discount = round((($regular_price - $sale_price) / $regular_price) * 100);
+// Only calculate a single percentage for simple products; variable products
+// may have a price range and their formatted WooCommerce price is authoritative.
+if ($product->is_type('simple') && $product->is_on_sale()) {
+    $regular_price = (float) $product->get_regular_price();
+    $sale_price    = (float) $product->get_sale_price();
+
+    if ($regular_price > 0 && $sale_price > 0 && $sale_price < $regular_price) {
+        $discount = (int) round((($regular_price - $sale_price) / $regular_price) * 100);
+    }
 }
 ?>
 
 <div class="product-card">
-
     <a href="<?= esc_url($permalink); ?>" class="product-card-link">
-
         <div class="product-card-image">
-
-            <?= $image; ?>
-
+            <?= wp_kses_post($image); ?>
         </div>
 
         <div class="product-card-body">
-
-            <h3 class="product-card-title">
-
-                <?= esc_html($title); ?>
-
-            </h3>
+            <h3 class="product-card-title"><?= esc_html($title); ?></h3>
 
             <div class="product-card-price">
-
                 <?php if ($discount) : ?>
-
-                    <span class="product-discount">
-
-                        <?= $discount; ?>%
-
-                    </span>
-
+                    <span class="product-discount"><?= esc_html($discount); ?>%</span>
                 <?php endif; ?>
 
                 <div class="product-price-wrapper">
-
                     <span class="product-price">
-
-                        <?= wc_price($product->get_price()); ?>
-
+                        <?= wp_kses_post($price_html); ?>
                     </span>
-
-                    <?php if ($discount) : ?>
-
-                        <del class="product-old-price">
-
-                            <?= wc_price($regular_price); ?>
-
-                        </del>
-
-                    <?php endif; ?>
-
                 </div>
-
             </div>
-
         </div>
-
     </a>
-
 </div>

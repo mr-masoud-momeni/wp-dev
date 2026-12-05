@@ -77,7 +77,7 @@ if (!empty($args['class'])) {
 ?>
 
 
-<section class="banner-grid-wrapper octo-container">
+<section<?php if (!empty($args['id'])) : ?> id="<?php echo esc_attr(sanitize_html_class($args['id'])); ?>"<?php endif; ?> class="banner-grid-wrapper octo-container">
 
 
 <div class="<?php echo esc_attr($class); ?>">
@@ -90,8 +90,14 @@ if (!empty($args['class'])) {
 <?php
 
 $width = !empty($item['width'])
-    ? absint($item['width'])
+    ? min(12, max(1, absint($item['width'])))
     : 12;
+
+$target = ($item['target'] ?? '_self') === '_blank' ? '_blank' : '_self';
+
+if (empty($item['desktop_image'])) {
+    continue;
+}
 
 
 ?>
@@ -105,7 +111,7 @@ $width = !empty($item['width'])
 
 href="<?php echo esc_url($item['desktop_link']); ?>"
 
-target="<?php echo esc_attr($item['target']); ?>">
+target="<?php echo esc_attr($target); ?>" <?php if ($target === '_blank') : ?>rel="noopener noreferrer"<?php endif; ?>>
 
 
 

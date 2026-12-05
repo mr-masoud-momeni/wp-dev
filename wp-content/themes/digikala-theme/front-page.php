@@ -37,7 +37,7 @@ get_template_part(
 
         'data'  => [
 
-            'title'      => __('Amazing Deals', 'octo'),
+            'title'      => __('پیشنهادهای شگفت‌انگیز', 'octo'),
 
             'category'   => '',
 
@@ -62,13 +62,13 @@ get_template_part(
     'template-parts/components/product-carousel/product-carousel',
     null,
     [
-        'id'    => 'amazing-products',
+        'id'    => 'music-amazing-products',
 
         'class' => 'mb-4',
 
         'data'  => [
 
-            'title'      => __('Amazing Deals', 'octo'),
+            'title'      => __('پیشنهادهای ویژه موسیقی', 'octo'),
 
             'category'   => 'Music',
 
@@ -115,7 +115,7 @@ get_template_part(
 
         'data'  => [
 
-            'title'      => __('Music', 'octo'),
+            'title'      => __('موسیقی', 'octo'),
 
             'category'   => 'Music',
 

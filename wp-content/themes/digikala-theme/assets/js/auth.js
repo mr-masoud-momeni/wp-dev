@@ -19,7 +19,7 @@ document
     
     const btn = document.querySelector('#send-phone');
     btn.disabled = true;
-    btn.innerText = 'Checking...';
+    btn.innerText = 'در حال بررسی...';
 
     fetch(octoAuth.ajaxUrl, {
         method: 'POST',
@@ -34,7 +34,7 @@ document
             showStatus();
             showStatus(result.data.message);
             btn.disabled = false;
-            btn.innerText = 'Continue';
+            btn.innerText = 'ادامه';
 
             return;
         }
@@ -97,7 +97,7 @@ document
     const code = document.querySelector('#otp-code').value.trim();
 
     if (!code) {
-        alert('Please enter the verification code.');
+        alert('لطفاً کد تأیید را وارد کنید.');
         return;
     }
 
@@ -527,7 +527,7 @@ function startTimer(seconds)
             clearInterval(otpTimer);
 
             counter.textContent =
-                "Didn't receive the code?";
+                "کدی دریافت نکردید؟";
 
             resendBtn.disabled = false;
 
@@ -546,23 +546,23 @@ function updateOtpView(flow)
 
         case 'register':
 
-            title.innerText = 'Verify your phone number';
-            button.innerText = 'Verify';
-            input.placeholder = 'Verification code';
+            title.innerText = 'شماره موبایل خود را تأیید کنید';
+            button.innerText = 'تأیید';
+            input.placeholder = 'کد تأیید';
             break;
 
         case 'login':
 
-            title.innerText = 'Login with One-Time Password';
-            button.innerText = 'Sign In';
-            input.placeholder = 'One-time password';
+            title.innerText = 'ورود با رمز یک‌بارمصرف';
+            button.innerText = 'ورود';
+            input.placeholder = 'رمز یک‌بارمصرف';
             break;
 
         case 'reset_password':
 
-            title.innerText = 'Reset Password';
-            button.innerText = 'Continue';
-            input.placeholder = 'Reset code';
+            title.innerText = 'بازیابی رمز عبور';
+            button.innerText = 'ادامه';
+            input.placeholder = 'کد بازیابی';
             break;
 
     }
