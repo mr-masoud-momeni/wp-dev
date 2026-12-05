@@ -6,27 +6,27 @@
 
             <div class="col">
                 icon
-                <p class="small mt-2 mb-0">Express Delivery</p>
+                <p class="small mt-2 mb-0">ارسال سریع</p>
             </div>
 
             <div class="col">
                 icon
-                <p class="small mt-2 mb-0">Cash on Delivery</p>
+                <p class="small mt-2 mb-0">پرداخت در محل</p>
             </div>
 
             <div class="col">
                 icon
-                <p class="small mt-2 mb-0">Support</p>
+                <p class="small mt-2 mb-0">پشتیبانی</p>
             </div>
 
             <div class="col">
                 icon
-                <p class="small mt-2 mb-0">Warranty</p>
+                <p class="small mt-2 mb-0">ضمانت</p>
             </div>
 
             <div class="col">
                 icon
-                <p class="small mt-2 mb-0">Gift Card</p>
+                <p class="small mt-2 mb-0">کارت هدیه</p>
             </div>
 
         </div>
