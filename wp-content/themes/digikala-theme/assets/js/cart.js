@@ -5,6 +5,12 @@ jQuery(function ($) {
         const form = $(this);
         const button = form.find('.single_add_to_cart_button');
 
+        // Grouped products submit multiple product quantities and must keep
+        // WooCommerce's native form handling.
+        if (form.hasClass('grouped_form')) {
+            return;
+        }
+
         // Let WooCommerce and the browser handle forms that are not a
         // supported single-product add-to-cart form.
         if (!button.length || button.prop('disabled')) {
