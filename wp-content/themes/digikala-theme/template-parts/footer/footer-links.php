@@ -6,25 +6,25 @@
 
             <div class="col-lg-3">
 
-                <h6>About</h6>
+                <h6>درباره ما</h6>
 
-                Menu
-
-            </div>
-
-            <div class="col-lg-3">
-
-                <h6>Customer Services</h6>
-
-                Menu
+                منو
 
             </div>
 
             <div class="col-lg-3">
 
-                <h6>Guide</h6>
+                <h6>خدمات مشتریان</h6>
 
-                Menu
+                منو
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <h6>راهنمای خرید</h6>
+
+                منو
 
             </div>
 
@@ -32,26 +32,26 @@
 
                 <div class="mb-4">
 
-                    <h6>Follow Us</h6>
+                    <h6>ما را دنبال کنید</h6>
 
-                    Icons
+                    آیکون‌ها
 
                 </div>
 
                 <div>
 
-                    <h6>Newsletter</h6>
+                    <h6>خبرنامه</h6>
 
                     <div class="input-group">
 
                         <input
                             type="email"
                             class="form-control"
-                            placeholder="Your Email">
+                            placeholder="ایمیل شما">
 
                         <button class="btn btn-primary">
 
-                            Subscribe
+                            عضویت
 
                         </button>
 
