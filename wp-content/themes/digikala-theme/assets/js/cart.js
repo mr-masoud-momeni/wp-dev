@@ -1,142 +1,107 @@
 jQuery(function ($) {
+    'use strict';
 
-    $(document).off(
-        'submit.octoCart',
-        'form.cart'
-    );
+    $(document).on('submit.octoCart', 'form.cart', function (event) {
+        const form = $(this);
+        const button = form.find('.single_add_to_cart_button');
 
-    $(document).on(
-        'submit.octoCart',
-        'form.cart',
-        function (e) {
+        // Let WooCommerce and the browser handle forms that are not a
+        // supported single-product add-to-cart form.
+        if (!button.length || button.prop('disabled')) {
+            return;
+        }
 
-            e.preventDefault();
-            e.stopImmediatePropagation();
+        if (
+            typeof wc_add_to_cart_params === 'undefined' ||
+            !wc_add_to_cart_params.wc_ajax_url
+        ) {
+            return;
+        }
 
-            const form = $(this);
-            const button = form.find('.single_add_to_cart_button');
+        event.preventDefault();
 
-            if (button.prop('disabled')) {
-                return false;
-            }
+        const formData = {};
+        $.each(form.serializeArray(), function (_, field) {
+            formData[field.name] = field.value;
+        });
 
-            const productId = button.val();
-            const quantity = form.find('[name="quantity"]').val() || 1;
+        const productId =
+            form.find('[name="product_id"]').val() ||
+            form.find('[name="add-to-cart"]').val() ||
+            button.val();
 
-            button.prop('disabled', true);
+        if (!productId) {
+            showOctoToast('شناسه محصول مشخص نیست. صفحه را تازه‌سازی کنید.');
+            return;
+        }
 
-            $.ajax({
+        formData.product_id = productId;
+        formData.quantity = form.find('[name="quantity"]').val() || 1;
 
-                type: 'POST',
+        button.prop('disabled', true).addClass('loading');
 
-                url: wc_add_to_cart_params.wc_ajax_url
-                    .toString()
-                    .replace(
-                        '%%endpoint%%',
-                        'add_to_cart'
-                    ),
+        const ajaxUrl = wc_add_to_cart_params.wc_ajax_url
+            .toString()
+            .replace('%%endpoint%%', 'add_to_cart');
 
-                data: {
-                    product_id: productId,
-                    quantity: quantity
-                },
+        $.ajax({
+            type: 'POST',
+            url: ajaxUrl,
+            data: formData,
+            success: function (response) {
+                if (!response || response.error) {
+                    showOctoToast('افزودن محصول به سبد خرید انجام نشد.');
+                    return;
+                }
 
-                success: function (response) {
+                $(document.body).trigger('added_to_cart', [
+                    response.fragments || {},
+                    response.cart_hash || '',
+                    button
+                ]);
 
-                    if (response.error) {
-
-                        console.log(
-                            'Add to cart error:',
-                            response
-                        );
-
-                        return;
-                    }
-
-                    /*
-                     * WooCommerce خودش محصول را اضافه کرده.
-                     * حالا event استانداردش را اجرا می‌کنیم.
-                     */
-
-                    $(document.body).trigger(
-                        'added_to_cart',
-                        [
-                            response.fragments,
-                            response.cart_hash,
-                            button
-                        ]
-                    );
-
-                    /*
-                     * تعداد واقعی سبد را از سرور می‌گیریم.
-                     */
-
-                    $.post(
-                        octoCart.ajaxUrl,
-                        {
-                            action: 'octo_get_cart_count'
-                        },
-                        function (cartResponse) {
-
-                            if (!cartResponse.success) {
-                                return;
-                            }
-
+                $.post(octoCart.ajaxUrl, {
+                    action: 'octo_get_cart_count'
+                })
+                    .done(function (cartResponse) {
+                        if (cartResponse && cartResponse.success) {
                             $('#octo-cart-count').text(
                                 cartResponse.data.cart_count
                             );
-
-                            showOctoToast(
-                                'محصول به سبد خرید اضافه شد.'
-                            );
-
                         }
-                    );
 
-                },
-
-                error: function (xhr) {
-
-                    console.log(
-                        'WooCommerce AJAX error:',
-                        xhr
-                    );
-
-                },
-
-                complete: function () {
-
-                    button.prop(
-                        'disabled',
-                        false
-                    );
-
-                }
-
-            });
-
-            return false;
-        }
-    );
-
+                        showOctoToast('محصول به سبد خرید اضافه شد.');
+                    })
+                    .fail(function () {
+                        // The add-to-cart request succeeded; a failed count
+                        // refresh must not report the purchase as failed.
+                        showOctoToast('محصول به سبد خرید اضافه شد.');
+                    });
+            },
+            error: function () {
+                showOctoToast('ارتباط با سرور برقرار نشد. دوباره تلاش کنید.');
+            },
+            complete: function () {
+                button.prop('disabled', false).removeClass('loading');
+            }
+        });
+    });
 
     function showOctoToast(message) {
-
         let toast = $('#octo-cart-toast');
 
         if (!toast.length) {
-
             toast = $(`
                 <div
                     id="octo-cart-toast"
                     class="toast position-fixed bottom-0 end-0 m-4"
-                    role="alert"
-                    aria-live="assertive"
+                    role="status"
+                    aria-live="polite"
                     aria-atomic="true"
                     style="z-index:9999;"
                 >
                     <div class="toast-body">
-                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
                         <span class="toast-message"></span>
                     </div>
                 </div>
@@ -147,11 +112,12 @@ jQuery(function ($) {
 
         toast.find('.toast-message').text(message);
 
-        bootstrap.Toast
-            .getOrCreateInstance(toast[0], {
+        if (window.bootstrap && bootstrap.Toast) {
+            bootstrap.Toast.getOrCreateInstance(toast[0], {
                 delay: 3000
-            })
-            .show();
+            }).show();
+        } else {
+            toast.addClass('show');
+        }
     }
-
 });
