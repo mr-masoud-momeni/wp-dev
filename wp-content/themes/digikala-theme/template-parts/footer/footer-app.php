@@ -6,11 +6,11 @@
 
             <div class="col-lg-6">
 
-                Logo
+                لوگو
 
                 <span class="ms-3">
 
-                    Download Our Apps
+                    دانلود اپلیکیشن‌های ما
 
                 </span>
 
