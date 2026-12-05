@@ -26,7 +26,7 @@
                 </button>
 
                 <?php if (is_user_logged_in()) : ?>
-                    <a href="<?php echo esc_url(get_edit_profile_url(get_current_user_id())); ?>"
+                    <a href="#"
                         class="btn login-btn d-flex align-items-center gap-2">
                         <i class="bi bi-person" aria-hidden="true"></i>
                         <span>حساب کاربری</span>
