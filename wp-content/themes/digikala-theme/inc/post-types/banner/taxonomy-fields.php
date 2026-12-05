@@ -63,7 +63,7 @@ function octo_banner_category_add_fields()
 <div class="form-field">
 
     <label>
-        Banner Layout
+        چیدمان بنرها
     </label>
 
 
@@ -73,12 +73,12 @@ function octo_banner_category_add_fields()
 
 
         <option value="slider">
-            Slider
+            اسلایدر
         </option>
 
 
         <option value="grid">
-            Grid
+            شبکه‌ای
         </option>
 
 
@@ -92,7 +92,7 @@ function octo_banner_category_add_fields()
 
 
 <h2>
-    Slider Settings
+    تنظیمات اسلایدر
 </h2>
 
 
@@ -110,7 +110,7 @@ value="1"
 
 checked>
 
-Autoplay
+پخش خودکار
 
 </label>
 
@@ -123,7 +123,7 @@ Autoplay
 
 
 <label>
-Delay (ms)
+تأخیر (میلی‌ثانیه)
 </label>
 
 
@@ -145,7 +145,7 @@ value="<?php echo esc_attr($settings['delay']); ?>">
 
 
 <label>
-Transition Duration (ms)
+مدت زمان انتقال (میلی‌ثانیه)
 </label>
 
 
@@ -167,7 +167,7 @@ value="<?php echo esc_attr($settings['duration']); ?>">
 
 
 <label>
-Effect
+جلوه
 </label>
 
 
@@ -175,12 +175,12 @@ Effect
 
 
 <option value="slide">
-Slide
+حرکت اسلایدی
 </option>
 
 
 <option value="fade">
-Fade
+محو شدن
 </option>
 
 
@@ -206,7 +206,7 @@ value="1"
 
 checked>
 
-Infinite Loop
+تکرار بی‌نهایت
 
 </label>
 
@@ -230,7 +230,7 @@ value="1"
 
 checked>
 
-Pause On Hover
+توقف با رفتن نشانگر روی اسلایدر
 
 </label>
 
@@ -254,7 +254,7 @@ value="1"
 
 checked>
 
-Show Navigation
+نمایش دکمه‌های پیمایش
 
 </label>
 
@@ -278,7 +278,7 @@ value="1"
 
 checked>
 
-Show Pagination
+نمایش نشانگر صفحات
 
 </label>
 
@@ -355,7 +355,7 @@ $settings = wp_parse_args(
 <tr>
 
 <th>
-Banner Layout
+چیدمان بنرها
 </th>
 
 
@@ -375,7 +375,7 @@ value="slider"
 
 <?php selected($layout,'slider'); ?>>
 
-Slider
+اسلایدر
 
 </option>
 
@@ -387,7 +387,7 @@ value="grid"
 
 <?php selected($layout,'grid'); ?>>
 
-Grid
+شبکه‌ای
 
 </option>
 
@@ -411,7 +411,7 @@ Grid
 <th colspan="2">
 
 <h2>
-Slider Settings
+تنظیمات اسلایدر
 </h2>
 
 
@@ -425,7 +425,7 @@ Slider Settings
 <tr>
 
 <th>
-Autoplay
+پخش خودکار
 </th>
 
 
@@ -454,7 +454,7 @@ value="1"
 <tr>
 
 <th>
-Delay
+تأخیر
 </th>
 
 
@@ -481,7 +481,7 @@ value="<?php echo esc_attr($settings['delay']); ?>">
 <tr>
 
 <th>
-Transition Duration
+مدت زمان انتقال
 </th>
 
 
@@ -508,7 +508,7 @@ value="<?php echo esc_attr($settings['duration']); ?>">
 <tr>
 
 <th>
-Effect
+جلوه
 </th>
 
 
@@ -526,7 +526,7 @@ value="slide"
 
 <?php selected($settings['effect'],'slide'); ?>>
 
-Slide
+حرکت اسلایدی
 
 </option>
 
@@ -537,7 +537,7 @@ value="fade"
 
 <?php selected($settings['effect'],'fade'); ?>>
 
-Fade
+محو شدن
 
 </option>
 
@@ -556,7 +556,7 @@ Fade
 <tr>
 
 <th>
-Infinite Loop
+تکرار بی‌نهایت
 </th>
 
 
@@ -585,7 +585,7 @@ value="1"
 <tr>
 
 <th>
-Pause On Hover
+توقف با رفتن نشانگر روی اسلایدر
 </th>
 
 
@@ -614,7 +614,7 @@ value="1"
 <tr>
 
 <th>
-Navigation
+پیمایش
 </th>
 
 
@@ -643,7 +643,7 @@ value="1"
 <tr>
 
 <th>
-Pagination
+صفحه‌بندی
 </th>
 
 
