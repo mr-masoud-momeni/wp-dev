@@ -1,5 +1,5 @@
 <!-- BOTTOM NAV -->
-<nav class="bottom-nav" aria-label="<?php esc_attr_e('Main navigation', 'octo'); ?>">
+<nav class="bottom-nav" aria-label="<?php esc_attr_e('پیمایش اصلی', 'octo'); ?>">
     <div class="header-container">
         <div class="d-flex align-items-center justify-content-between gap-3">
             <?php
