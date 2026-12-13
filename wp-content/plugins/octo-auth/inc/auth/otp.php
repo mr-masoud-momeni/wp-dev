@@ -29,7 +29,7 @@ function octo_send_otp()
     if (!empty($state['verified'])) {
 
         wp_send_json_error([
-            'message' => 'Authentication already completed.'
+            'message' => 'احراز هویت این نشست قبلاً تکمیل شده است.'
         ]);
     
     }
@@ -117,7 +117,7 @@ function octo_verify_otp()
     if (!$state) {
 
         wp_send_json_error([
-            'message' => 'Invalid token.'
+            'message' => 'نشست احراز هویت معتبر نیست.'
         ]);
 
     }
@@ -157,7 +157,7 @@ function octo_verify_otp()
 
     // 6. موفقیت
     wp_send_json_success([
-        'message' => 'OTP verified successfully.',
+        'message' => 'کد تأیید با موفقیت بررسی شد.',
         'step'   => $state['flow']
     ]);
 }
