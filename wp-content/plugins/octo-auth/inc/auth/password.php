@@ -26,11 +26,15 @@ function octo_forgot_password()
     $state = octo_get_auth_state($token);
 
     if (!$state) {
-
         wp_send_json_error([
             'message' => 'Authentication session expired.'
         ]);
+    }
 
+    if (($state['flow'] ?? '') !== 'login') {
+        wp_send_json_error([
+            'message' => 'این نشست برای بازیابی رمز عبور معتبر نیست.'
+        ]);
     }
 
     // ساخت State جدید
@@ -74,11 +78,15 @@ function octo_reset_password()
     $state = octo_get_auth_state($token);
 
     if (!$state) {
-
         wp_send_json_error([
             'message' => 'Authentication session expired.'
         ]);
+    }
 
+    if (($state['flow'] ?? '') !== 'reset_password') {
+        wp_send_json_error([
+            'message' => 'این نشست برای تغییر رمز عبور معتبر نیست.'
+        ]);
     }
 
     // 3. بررسی Verify
