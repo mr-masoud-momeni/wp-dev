@@ -17,7 +17,7 @@ function octo_forgot_password()
     if (!$token) {
 
         wp_send_json_error([
-            'message' => 'Invalid request.'
+            'message' => 'درخواست معتبر نیست.'
         ]);
 
     }
@@ -27,7 +27,7 @@ function octo_forgot_password()
 
     if (!$state) {
         wp_send_json_error([
-            'message' => 'Authentication session expired.'
+            'message' => 'نشست احراز هویت منقضی شده است.'
         ]);
     }
 
@@ -93,7 +93,7 @@ function octo_reset_password()
     if (empty($state['verified'])) {
 
         wp_send_json_error([
-            'message' => 'OTP verification required.'
+            'message' => 'ابتدا کد یک‌بارمصرف را تأیید کنید.'
         ]);
 
     }
@@ -112,7 +112,7 @@ function octo_reset_password()
     if ($password !== $confirm) {
 
         wp_send_json_error([
-            'message' => 'Passwords do not match.'
+            'message' => 'رمز عبور و تکرار آن یکسان نیستند.'
         ]);
 
     }
@@ -125,7 +125,7 @@ function octo_reset_password()
     if (!$result) {
 
         wp_send_json_error([
-            'message' => 'User not found.'
+            'message' => 'کاربری با این شماره موبایل پیدا نشد.'
         ]);
 
     }
