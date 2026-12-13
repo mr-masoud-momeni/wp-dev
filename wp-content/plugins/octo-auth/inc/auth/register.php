@@ -23,6 +23,18 @@ function octo_register()
         ]);
     }
 
+    if (($state['flow'] ?? '') !== 'register') {
+        wp_send_json_error([
+            'message' => 'این نشست برای ثبت‌نام معتبر نیست.'
+        ]);
+    }
+
+    if (octo_find_user_by_phone($state['phone'])) {
+        wp_send_json_error([
+            'message' => 'برای این شماره موبایل حساب کاربری وجود دارد. از مسیر ورود استفاده کنید.'
+        ]);
+    }
+
     // OTP باید قبلاً تأیید شده باشد
     if (empty($state['verified'])) {
         wp_send_json_error([
