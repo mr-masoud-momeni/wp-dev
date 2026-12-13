@@ -6,15 +6,15 @@ function octo_register_post_types()
 
         'labels' => [
 
-            'name'          => 'بلوک‌های محتوا',
-            'singular_name' => 'بلوک محتوا',
+            'name'          => 'Content Blocks',
+            'singular_name' => 'Content Block',
 
         ],
 
-        'public' => false,
+        'public' => true,
 
-        // این پست‌تایپ داخلی است و صفحه عمومی ندارد.
-        'publicly_queryable' => false,
+        // این باید true باشه تا UI نامک بیاد
+        'publicly_queryable' => true,
 
         'show_ui' => true,
 
@@ -34,7 +34,10 @@ function octo_register_post_types()
 
         'exclude_from_search' => true,
 
-        'rewrite' => false,
+        'rewrite' => [
+            'slug' => 'octo-block',
+            'with_front' => false,
+        ],
 
     ]);
 }
