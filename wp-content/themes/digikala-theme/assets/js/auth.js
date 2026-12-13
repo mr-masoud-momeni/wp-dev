@@ -12,6 +12,7 @@ document
     const phone = document.querySelector('#phone').value;
 
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
     
 
     formData.append('action', 'octo_check_phone');
@@ -63,6 +64,7 @@ document
 function sendOtp(token)
 {
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append('action', 'octo_send_otp');
     formData.append('token', token);
@@ -107,6 +109,7 @@ document
 function verifyOtp(token, code)
 {
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append('action', 'octo_verify_otp');
     formData.append('token', token);
@@ -162,6 +165,7 @@ function verifyOtp(token, code)
 function loginWithOtp()
 {
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append('action', 'octo_login_with_otp');
     formData.append('token', authState.token);
@@ -212,6 +216,7 @@ document
 .addEventListener('click', function () {
 
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append('action', 'octo_register');
     formData.append('token', authState.token);
@@ -263,6 +268,7 @@ document
 function loginWithPassword()
 {
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append('action', 'octo_login');
     formData.append('token', authState.token);
@@ -326,6 +332,7 @@ document
 function forgotPassword()
 {
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append(
         'action',
@@ -389,6 +396,7 @@ document
 function resetPassword()
 {
     const formData = new FormData();
+    formData.append('nonce', octoAuth.nonce);
 
     formData.append(
         'action',
