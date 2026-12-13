@@ -1,6 +1,12 @@
 <?php
 /* Template Name: Auth Page */
 
+// کاربران واردشده نباید دوباره فرم ورود و ثبت‌نام را ببینند.
+if (is_user_logged_in()) {
+    wp_safe_redirect(home_url('/'));
+    exit;
+}
+
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 
@@ -15,7 +21,7 @@
     <?php wp_body_open(); ?>
 
     <?php
-        // UI لاگینت اینجا
+        // UI احراز هویت
         get_template_part('template-parts/auth/auth-ui');
     ?>
 
