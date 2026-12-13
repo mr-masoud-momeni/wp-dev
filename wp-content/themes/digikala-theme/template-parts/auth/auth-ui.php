@@ -49,11 +49,11 @@
             <div class="d-flex justify-content-between small-links">
         
                 <a id="login-otp-btn">
-                    Use One-Time رمز عبور
+                    ورود با رمز یک‌بارمصرف
                 </a>
         
                 <a id="forgot-password-btn">
-                    Forgot رمز عبور
+                    فراموشی رمز عبور
                 </a>
         
             </div>
@@ -131,7 +131,7 @@
                 type="password"
                 class="form-control mb-3"
                 id="register-password-confirm"
-                placeholder="Confirm رمز عبور"
+                placeholder="تأیید رمز عبور"
                 autocomplete="new-password">
                 
         
@@ -151,7 +151,7 @@
         <div class="step" id="step-reset-password">
         
             <h5 class="mb-3">
-                Create New رمز عبور
+                تعیین رمز عبور جدید
             </h5>
         
             <p class="text-muted small mb-3">
@@ -164,14 +164,14 @@
                 type="password"
                 id="reset-password"
                 class="form-control mb-3"
-                placeholder="New رمز عبور"
+                placeholder="رمز عبور جدید"
                 autocomplete="new-password">
         
             <input
                 type="password"
                 id="reset-password-confirm"
                 class="form-control mb-3"
-                placeholder="Confirm New رمز عبور"
+                placeholder="تأیید رمز عبور جدید"
                 autocomplete="new-password">
                 
         
@@ -179,7 +179,7 @@
                 id="reset-password-btn"
                 class="btn btn-octo w-100">
         
-                Save رمز عبور
+                ذخیره رمز عبور
         
             </button>
         
