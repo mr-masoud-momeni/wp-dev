@@ -241,14 +241,11 @@ document
     .then(result => {
 
         if (!result.success) {
-            
-            showStatus('step-register',"");
-
-            setTimeout(() => {
-                showStatus('step-register', result.data.message);
-            }, 10);
+            showStatus(
+                'step-register',
+                result.data.errors || result.data.message || 'ثبت‌نام انجام نشد.'
+            );
             return;
-
         }
 
         window.location.reload();
