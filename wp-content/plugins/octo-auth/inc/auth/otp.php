@@ -105,12 +105,10 @@ function octo_verify_otp()
     $token = sanitize_text_field($_POST['token'] ?? '');
     $code  = sanitize_text_field($_POST['code'] ?? '');
 
-    if (!$token || !$code) {
-
+    if (!$token || !$code || !octo_validate_otp($code)) {
         wp_send_json_error([
-            'message' => 'Invalid request.'
+            'message' => 'کد تأیید معتبر نیست.'
         ]);
-
     }
 
     // 2. بررسی توکن
@@ -129,20 +127,37 @@ function octo_verify_otp()
         'octo_otp_' . md5($state['phone'])
     );
 
-    if (!$savedCode) {
-
+    if (!is_array($savedCode) || !isset($savedCode['code'])) {
         wp_send_json_error([
-            'message' => 'Verification code has expired.'
+            'message' => 'کد تأیید منقضی شده است.'
         ]);
-
     }
 
-    if ($savedCode['code'] != $code) {
+    $otpKey = 'octo_otp_' . md5($state['phone']);
+    $attempts = (int) ($savedCode['attempts'] ?? 0);
+
+    if ($attempts >= 5) {
+        delete_transient($otpKey);
 
         wp_send_json_error([
-            'message' => 'Verification code is incorrect.'
+            'message' => 'تعداد تلاش‌های مجاز به پایان رسیده است. کد جدید درخواست کنید.'
         ]);
+    }
 
+    if (!hash_equals((string) $savedCode['code'], (string) $code)) {
+        $savedCode['attempts'] = $attempts + 1;
+        $expiresAt = (int) ($savedCode['created_at'] ?? time()) + OCTO_OTP_TTL;
+        $remainingTtl = max(1, $expiresAt - time());
+
+        if ($savedCode['attempts'] >= 5) {
+            delete_transient($otpKey);
+        } else {
+            set_transient($otpKey, $savedCode, $remainingTtl);
+        }
+
+        wp_send_json_error([
+            'message' => 'کد تأیید اشتباه است.'
+        ]);
     }
     
     //4. submit true in verified parameter
