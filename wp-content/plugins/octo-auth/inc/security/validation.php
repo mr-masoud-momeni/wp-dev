@@ -26,12 +26,12 @@ function octo_validate_password($password)
     $errors = [];
 
     if (empty($password)) {
-        $errors[] = 'Password is required.';
+        $errors[] = 'وارد کردن رمز عبور الزامی است.';
     }
 
     if (strlen($password) < OCTO_PASSWORD_MIN_LENGTH) {
         $errors[] = sprintf(
-            'Password must be at least %d characters.',
+            'رمز عبور باید حداقل %d کاراکتر باشد.',
             OCTO_PASSWORD_MIN_LENGTH
         );
     }
@@ -40,28 +40,28 @@ function octo_validate_password($password)
         OCTO_PASSWORD_REQUIRE_UPPERCASE &&
         !preg_match('/[A-Z]/', $password)
     ) {
-        $errors[] = 'Password must contain at least one uppercase letter.';
+        $errors[] = 'رمز عبور باید حداقل یک حرف انگلیسی بزرگ داشته باشد.';
     }
 
     if (
         OCTO_PASSWORD_REQUIRE_LOWERCASE &&
         !preg_match('/[a-z]/', $password)
     ) {
-        $errors[] = 'Password must contain at least one lowercase letter.';
+        $errors[] = 'رمز عبور باید حداقل یک حرف انگلیسی کوچک داشته باشد.';
     }
 
     if (
         OCTO_PASSWORD_REQUIRE_NUMBER &&
         !preg_match('/\d/', $password)
     ) {
-        $errors[] = 'Password must contain at least one number.';
+        $errors[] = 'رمز عبور باید حداقل یک عدد داشته باشد.';
     }
 
     if (
         OCTO_PASSWORD_REQUIRE_SPECIAL &&
         !preg_match('/[^a-zA-Z0-9]/', $password)
     ) {
-        $errors[] = 'Password must contain at least one special character.';
+        $errors[] = 'رمز عبور باید حداقل یک کاراکتر خاص داشته باشد.';
     }
 
     return [
