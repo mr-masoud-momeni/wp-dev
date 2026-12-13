@@ -12,6 +12,7 @@ define('OCTO_AUTH_PATH', plugin_dir_path(__FILE__)); define('OCTO_AUTH_URL', plu
  * OTP
  */
 define('OCTO_OTP_TTL', 120);
+define('OCTO_OTP_MAX_ATTEMPTS', 5);
 
 /**
  * Authentication session
