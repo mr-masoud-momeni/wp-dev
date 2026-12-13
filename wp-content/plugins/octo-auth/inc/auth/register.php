@@ -9,17 +9,17 @@ if (!defined('ABSPATH')) {
  */
 function octo_register()
 {
-    $token    = sanitize_text_field($_POST['token'] ?? '');
-    $name     = sanitize_text_field($_POST['name'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $confirm  = $_POST['password_confirmation'] ?? '';
+    $token    = sanitize_text_field(wp_unslash($_POST['token'] ?? ''));
+    $name     = sanitize_text_field(wp_unslash($_POST['name'] ?? ''));
+    $password = wp_unslash($_POST['password'] ?? '');
+    $confirm  = wp_unslash($_POST['password_confirmation'] ?? '');
 
     // اعتبارسنجی توکن
     $state = octo_get_auth_state($token);
 
     if (!$state) {
         wp_send_json_error([
-            'message' => 'Authentication session has expired.'
+            'message' => 'نشست احراز هویت منقضی شده است.'
         ]);
     }
 
@@ -38,27 +38,29 @@ function octo_register()
     // OTP باید قبلاً تأیید شده باشد
     if (empty($state['verified'])) {
         wp_send_json_error([
-            'message' => 'Please verify your mobile number first.'
+            'message' => 'ابتدا شماره موبایل خود را تأیید کنید.'
         ]);
     }
 
     // اعتبارسنجی نام
     if (strlen($name) < 3) {
         wp_send_json_error([
-            'message' => 'Please enter your full name.'
+            'message' => 'نام و نام خانوادگی را وارد کنید.'
         ]);
     }
 
-    // اعتبارسنجی رمز
-    if (strlen($password) < 8) {
+    // اعتبارسنجی رمز با همان سیاست مورد استفاده در بازیابی رمز
+    $validation = octo_validate_password($password);
+
+    if (!$validation['valid']) {
         wp_send_json_error([
-            'message' => 'Password must be at least 8 characters.'
+            'errors' => $validation['errors']
         ]);
     }
 
     if ($password !== $confirm) {
         wp_send_json_error([
-            'message' => 'Passwords do not match.'
+            'message' => 'رمز عبور و تکرار آن یکسان نیستند.'
         ]);
     }
 
@@ -95,7 +97,7 @@ function octo_register()
     
     // پاسخ
     wp_send_json_success([
-        'message'  => 'Account created successfully.',
+        'message'  => 'حساب کاربری با موفقیت ایجاد شد.',
         'redirect' => home_url()
     ]);
 }
