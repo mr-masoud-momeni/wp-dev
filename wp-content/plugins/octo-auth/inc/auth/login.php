@@ -22,11 +22,15 @@ function octo_login()
     $state = octo_get_auth_state($token);
 
     if (!$state) {
-
         wp_send_json_error([
             'message' => 'Authentication session has expired.'
         ]);
+    }
 
+    if (($state['flow'] ?? '') !== 'login') {
+        wp_send_json_error([
+            'message' => 'این نشست برای ورود با رمز عبور معتبر نیست.'
+        ]);
     }
     
 //    $rateKey = 'login_' . $state['phone'];
@@ -139,11 +143,15 @@ function octo_login_with_otp()
     $state = octo_get_auth_state($token);
 
     if (!$state) {
-
         wp_send_json_error([
             'message' => 'Authentication session has expired.'
         ]);
+    }
 
+    if (($state['flow'] ?? '') !== 'login') {
+        wp_send_json_error([
+            'message' => 'این نشست برای ورود با کد یک‌بارمصرف معتبر نیست.'
+        ]);
     }
 
     // 3. آیا OTP تأیید شده؟
