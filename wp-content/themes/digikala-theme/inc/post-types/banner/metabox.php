@@ -15,7 +15,7 @@ function octo_banner_meta_box()
 
         'octo_banner_meta',
 
-        'Banner Settings',
+        'تنظیمات بنر',
 
         'octo_banner_meta_callback',
 
@@ -43,7 +43,7 @@ function octo_banner_meta_callback($post)
         
         <tr>
 
-            <th>Banner Width</th>
+            <th>عرض بنر</th>
         
             <td>
         
@@ -60,19 +60,19 @@ function octo_banner_meta_callback($post)
                     ?>
         
                     <option value="12" <?php selected($width, '12'); ?>>
-                        Full Width
+                        تمام‌عرض
                     </option>
         
                     <option value="6" <?php selected($width, '6'); ?>>
-                        Half
+                        نصف عرض
                     </option>
         
                     <option value="4" <?php selected($width, '4'); ?>>
-                        Third
+                        یک‌سوم عرض
                     </option>
         
                     <option value="3" <?php selected($width, '3'); ?>>
-                        Quarter
+                        یک‌چهارم عرض
                     </option>
         
                 </select>
@@ -83,7 +83,7 @@ function octo_banner_meta_callback($post)
 
         <tr>
 
-            <th>Desktop Link</th>
+            <th>پیوند دسکتاپ</th>
 
             <td>
 
@@ -101,7 +101,7 @@ function octo_banner_meta_callback($post)
         
             <th scope="row">
                 <label for="octo_mobile_image">
-                    Mobile Image
+                    تصویر موبایل
                 </label>
             </th>
         
@@ -125,7 +125,7 @@ function octo_banner_meta_callback($post)
                     id="octo_upload_mobile_image"
                     class="button button-primary">
         
-                    Select Image
+                    انتخاب تصویر
         
                 </button>
         
@@ -134,7 +134,7 @@ function octo_banner_meta_callback($post)
                     id="octo_remove_mobile_image"
                     class="button button-secondary">
         
-                    Remove Image
+                    حذف تصویر
         
                 </button>
         
@@ -153,7 +153,7 @@ function octo_banner_meta_callback($post)
 
         <tr>
 
-            <th>Mobile Link</th>
+            <th>پیوند موبایل</th>
 
             <td>
 
@@ -169,7 +169,7 @@ function octo_banner_meta_callback($post)
 
         <tr>
 
-            <th>Priority</th>
+            <th>اولویت نمایش</th>
 
             <td>
 
@@ -186,7 +186,7 @@ function octo_banner_meta_callback($post)
 
         <tr>
 
-            <th>Open In New Tab</th>
+            <th>باز شدن در زبانه جدید</th>
 
             <td>
 
@@ -198,7 +198,7 @@ function octo_banner_meta_callback($post)
                         value="1"
                         <?php checked(get_post_meta($post->ID, '_octo_new_tab', true), 1); ?>>
 
-                    Enable
+                    فعال‌سازی
 
                 </label>
 

@@ -20,7 +20,7 @@ $args = wp_parse_args($args, [
 
 $data = wp_parse_args($args['data'], [
 
-    'title'      => __('Products', 'octo'),
+    'title'      => __('محصولات', 'octo'),
 
     'category'   => '',
 
@@ -119,7 +119,7 @@ if ($data['variant'] === 'amazing' && !empty($data['color'])) {
                     href="<?= esc_url($view_all_url); ?>"
                     class="carousel-view-all"
                 >
-                    <?= esc_html__('View All', 'octo'); ?>
+                    <?= esc_html__('مشاهده همه', 'octo'); ?>
                 </a>
 
             <?php endif; ?>
@@ -136,7 +136,7 @@ if ($data['variant'] === 'amazing' && !empty($data['color'])) {
             <button
                 class="carousel-arrow prev"
                 type="button"
-                aria-label="<?= esc_attr__('Previous products', 'octo'); ?>"
+                aria-label="<?= esc_attr__('محصولات قبلی', 'octo'); ?>"
             >
                 ←
             </button>
@@ -172,7 +172,7 @@ if ($data['variant'] === 'amazing' && !empty($data['color'])) {
                     href="<?= esc_url($view_all_url); ?>"
                     class="view-all-card"
                 >
-                    <?= esc_html__('View All', 'octo'); ?>
+                    <?= esc_html__('مشاهده همه', 'octo'); ?>
                 </a>
 
             <?php endif; ?>
@@ -185,7 +185,7 @@ if ($data['variant'] === 'amazing' && !empty($data['color'])) {
             <button
                 class="carousel-arrow next"
                 type="button"
-                aria-label="<?= esc_attr__('Next products', 'octo'); ?>"
+                aria-label="<?= esc_attr__('محصولات بعدی', 'octo'); ?>"
             >
                 →
             </button>

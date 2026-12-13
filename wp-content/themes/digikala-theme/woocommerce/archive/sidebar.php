@@ -8,13 +8,13 @@ defined('ABSPATH') || exit;
 
         <h5 class="mb-3">
 
-            Filters
+            فیلترها
 
         </h5>
 
         <p class="text-muted mb-0">
 
-            Product filters will be added here.
+            فیلترهای محصولات در این بخش قرار می‌گیرند.
 
         </p>
 

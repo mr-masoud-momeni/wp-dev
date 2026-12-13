@@ -43,7 +43,13 @@ if (empty($slider['items'])) {
 }
 
 $settings = $slider['settings'];
-$items    = $slider['items'];
+$items    = array_values(array_filter($slider['items'], static function ($item) {
+    return !empty($item['desktop_image']);
+}));
+
+if (empty($items)) {
+    return;
+}
 
 /*
 |--------------------------------------------------------------------------
@@ -83,7 +89,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
 ?>
 
-<section class="<?php echo esc_attr($section_class); ?>">
+<section<?php if (!empty($args['id'])) : ?> id="<?php echo esc_attr(sanitize_html_class($args['id']) . '-section'); ?>"<?php endif; ?> class="<?php echo esc_attr($section_class); ?>">
 
     <div
 
@@ -117,7 +123,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                         <?php echo $index === 0 ? 'aria-current="true"' : ''; ?>
 
-                        aria-label="Slide <?php echo esc_attr($index + 1); ?>">
+                        aria-label="اسلاید شماره <?php echo esc_attr($index + 1); ?>">
 
                     </button>
 
@@ -145,6 +151,9 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
                     ? $item['mobile_link']
                     : $desktop_link;
 
+                $banner_target = ($item['target'] ?? '_self') === '_blank' ? '_blank' : '_self';
+
+
             ?>
 
                 <div class="carousel-item <?php echo $index === 0 ? 'active' : ''; ?>">
@@ -153,7 +162,13 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                         href="<?php echo esc_url($desktop_link); ?>"
 
-                        target="<?php echo esc_attr($item['target']); ?>">
+                        <?php if ($mobile_link !== $desktop_link) : ?>
+                            data-desktop-href="<?php echo esc_url($desktop_link); ?>"
+                            data-mobile-href="<?php echo esc_url($mobile_link); ?>"
+                        <?php endif; ?>
+
+                        target="<?php echo esc_attr($banner_target); ?>"
+                        <?php if ($banner_target === '_blank') : ?>rel="noopener noreferrer"<?php endif; ?>>
 
                         <picture>
 
@@ -199,7 +214,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                 <span class="visually-hidden">
 
-                    Previous
+                    قبلی
 
                 </span>
 
@@ -219,7 +234,7 @@ if (($settings['effect'] ?? 'slide') === 'fade') {
 
                 <span class="visually-hidden">
 
-                    Next
+                    بعدی
 
                 </span>
 

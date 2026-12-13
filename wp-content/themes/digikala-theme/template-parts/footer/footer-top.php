@@ -5,7 +5,7 @@
 
             <div class="col-md-8">
 
-                <img src="assets/images/logo.svg" alt="Logo" class="mb-3">
+                <img src="assets/images/logo.svg" alt="لوگو" class="mb-3">
 
                 <div class="small text-muted">
 
@@ -13,7 +13,7 @@
 
                     <span class="mx-2">|</span>
 
-                    Customer Support 24/7
+                    پشتیبانی مشتریان، ۲۴ ساعته
 
                 </div>
 
@@ -23,7 +23,7 @@
 
                 <button class="btn btn-outline-secondary rounded-pill">
 
-                    ↑ Back to Top
+                    ↑ بازگشت به بالای صفحه
 
                 </button>
 

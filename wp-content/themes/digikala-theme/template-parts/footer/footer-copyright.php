@@ -4,7 +4,7 @@
 
         <small>
 
-            © 2026 Digikala Clone. All rights reserved.
+            © ۲۰۲۶ | تمامی حقوق این وب‌سایت محفوظ است.
 
         </small>
 

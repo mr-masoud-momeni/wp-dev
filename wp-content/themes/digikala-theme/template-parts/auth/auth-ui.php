@@ -5,7 +5,7 @@
         <!-- STEP 1: PHONE -->
         <div class="step active" id="step-phone">
 
-            <h5 class="mb-3">Sign in | Sign up</h5>
+            <h5 class="mb-3">ورود | ثبت‌نام</h5>
             
             <div class="octo-status"></div>
 
@@ -13,12 +13,12 @@
                 id="phone" 
                 type="text" 
                 class="form-control mb-1" 
-                placeholder="Phone Number" 
+                placeholder="شماره موبایل" 
                 autocomplete="off">
                 
 
             <button class="btn btn-octo w-100 mt-3" id="send-phone">
-                Continue
+                ادامه
             </button>
 
         </div>
@@ -26,7 +26,7 @@
         <!-- STEP 2: PASSWORD LOGIN -->
         <div class="step" id="step-password">
         
-            <h5 class="mb-3">Sign In with Password</h5>
+            <h5 class="mb-3">ورود با رمز عبور</h5>
             
             <div class="octo-status"></div>
         
@@ -34,7 +34,7 @@
                 type="password"
                 id="login-password"
                 class="form-control mb-3"
-                placeholder="Password"
+                placeholder="رمز عبور"
                 autocomplete="current-password">
                 
             
@@ -42,18 +42,18 @@
                 class="btn btn-octo w-100 mb-2"
                 id="login-btn">
             
-                Sign In
+                ورود
             
             </button>
         
             <div class="d-flex justify-content-between small-links">
         
                 <a id="login-otp-btn">
-                    Use One-Time Password
+                    Use One-Time رمز عبور
                 </a>
         
                 <a id="forgot-password-btn">
-                    Forgot Password
+                    Forgot رمز عبور
                 </a>
         
             </div>
@@ -63,7 +63,7 @@
         <!-- STEP 3: OTP -->
         <div class="step" id="step-otp">
         
-            <h5 class="mb-3">Verification Code</h5>
+            <h5 class="mb-3">کد تأیید</h5>
             
             <div class="octo-status"></div>
             
@@ -71,19 +71,19 @@
                 type="text"
                 id="otp-code"
                 class="form-control mb-3"
-                placeholder="Verification code" 
+                placeholder="کد تأیید" 
                 autocomplete="one-time-code">
             
             <button
                 id="verify-otp"
                 class="btn btn-octo w-100">
-                Verify
+                تأیید
             </button>
         
             <div class="text-center mt-3">
         
                 <span id="otp-counter">
-                    120 seconds
+                    ۱۲۰ ثانیه
                 </span>
         
             </div>
@@ -96,7 +96,7 @@
                     class="btn btn-link p-0"
                     disabled>
         
-                    Resend Code
+                    ارسال مجدد کد
         
                 </button>
         
@@ -108,7 +108,7 @@
         <div class="step" id="step-register">
         
             <h5 class="mb-3">
-                Create Account
+                ساخت حساب کاربری
             </h5>
             
             <div class="octo-status"></div>
@@ -117,21 +117,21 @@
                 type="text"
                 class="form-control mb-3"
                 id="register-name"
-                placeholder="Full Name"
+                placeholder="نام و نام خانوادگی"
                 autocomplete="off">
         
             <input
                 type="password"
                 class="form-control mb-3"
                 id="register-password"
-                placeholder="Password"
+                placeholder="رمز عبور"
                 autocomplete="new-password">
         
             <input
                 type="password"
                 class="form-control mb-3"
                 id="register-password-confirm"
-                placeholder="Confirm Password"
+                placeholder="Confirm رمز عبور"
                 autocomplete="new-password">
                 
         
@@ -139,7 +139,7 @@
                 class="btn btn-octo w-100"
                 id="register-btn">
         
-                Create Account
+                ساخت حساب کاربری
         
             </button>
         
@@ -151,11 +151,11 @@
         <div class="step" id="step-reset-password">
         
             <h5 class="mb-3">
-                Create New Password
+                Create New رمز عبور
             </h5>
         
             <p class="text-muted small mb-3">
-                Your identity has been verified. Please choose a new password.
+                هویت شما تأیید شد. لطفاً رمز عبور جدیدی انتخاب کنید.
             </p>
         
             <div class="octo-status"></div>
@@ -164,14 +164,14 @@
                 type="password"
                 id="reset-password"
                 class="form-control mb-3"
-                placeholder="New Password"
+                placeholder="New رمز عبور"
                 autocomplete="new-password">
         
             <input
                 type="password"
                 id="reset-password-confirm"
                 class="form-control mb-3"
-                placeholder="Confirm New Password"
+                placeholder="Confirm New رمز عبور"
                 autocomplete="new-password">
                 
         
@@ -179,7 +179,7 @@
                 id="reset-password-btn"
                 class="btn btn-octo w-100">
         
-                Save Password
+                Save رمز عبور
         
             </button>
         

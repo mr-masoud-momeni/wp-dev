@@ -12,6 +12,7 @@
 </head>
 
 <body <?php body_class('auth-page'); ?>>
+    <?php wp_body_open(); ?>
 
     <?php
         // UI لاگینت اینجا
