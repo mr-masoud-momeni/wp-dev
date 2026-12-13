@@ -70,6 +70,7 @@ function octo_theme_assets()
 
         wp_localize_script('octo-cart', 'octoCart', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce'   => wp_create_nonce('octo_auth'),
         ]);
     }
 }
