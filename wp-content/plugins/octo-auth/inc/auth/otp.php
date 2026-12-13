@@ -133,30 +133,16 @@ function octo_verify_otp()
         ]);
     }
 
-    $otpKey = 'octo_otp_' . md5($state['phone']);
-    $attempts = (int) ($savedCode['attempts'] ?? 0);
-
-    if ($attempts >= 5) {
-        delete_transient($otpKey);
-
-        wp_send_json_error([
-            'message' => 'تعداد تلاش‌های مجاز به پایان رسیده است. کد جدید درخواست کنید.'
-        ]);
-    }
-
     if (!hash_equals((string) $savedCode['code'], (string) $code)) {
-        $savedCode['attempts'] = $attempts + 1;
-        $expiresAt = (int) ($savedCode['created_at'] ?? time()) + OCTO_OTP_TTL;
-        $remainingTtl = max(1, $expiresAt - time());
-
-        if ($savedCode['attempts'] >= 5) {
-            delete_transient($otpKey);
-        } else {
-            set_transient($otpKey, $savedCode, $remainingTtl);
-        }
+        $attemptLimitReached = octo_register_failed_otp_attempt(
+            $state['phone'],
+            $savedCode
+        );
 
         wp_send_json_error([
-            'message' => 'کد تأیید اشتباه است.'
+            'message' => $attemptLimitReached
+                ? 'تعداد تلاش‌های مجاز به پایان رسید. کد جدید درخواست کنید.'
+                : 'کد تأیید اشتباه است.'
         ]);
     }
     
