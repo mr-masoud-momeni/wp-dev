@@ -13,7 +13,7 @@ function octo_login()
     if (!$token || !$password) {
 
         wp_send_json_error([
-            'message' => 'Invalid request.'
+            'message' => 'درخواست معتبر نیست.'
         ]);
 
     }
@@ -23,7 +23,7 @@ function octo_login()
 
     if (!$state) {
         wp_send_json_error([
-            'message' => 'Authentication session has expired.'
+            'message' => 'نشست احراز هویت منقضی شده است.'
         ]);
     }
 
@@ -41,7 +41,7 @@ function octo_login()
     if (octo_is_ip_blocked()) {
 
         wp_send_json_error([
-            'message' => 'Your access has been temporarily blocked.'
+            'message' => 'دسترسی شما موقتاً مسدود شده است.'
         ]);
 
     }
@@ -60,7 +60,7 @@ function octo_login()
         octo_block_ip(OCTO_IP_BLOCK_TTL);
 
         wp_send_json_error([
-            'message'     => 'Too many failed login attempts.'
+            'message'     => 'تعداد تلاش‌های ورود بیش از حد مجاز است.'
         ]);
 
     }
@@ -71,7 +71,7 @@ function octo_login()
     if (!$result) {
 
         wp_send_json_error([
-            'message' => 'User not found.'
+            'message' => 'کاربری با این شماره موبایل پیدا نشد.'
         ]);
 
     }
@@ -92,7 +92,7 @@ function octo_login()
         );
 
         wp_send_json_error([
-            'message' => 'Password is incorrect.'
+            'message' => 'رمز عبور اشتباه است.'
         ]);
 
     }
@@ -120,7 +120,7 @@ function octo_login()
 
     // 11. پاسخ
     wp_send_json_success([
-        'message'  => 'Login successful.',
+        'message'  => 'ورود با موفقیت انجام شد.',
         'redirect' => octo_get_redirect_url()
     ]);
 }
