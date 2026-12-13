@@ -31,8 +31,7 @@ document
 
         if (!result.success) {
             
-            showStatus();
-            showStatus(result.data.message);
+            showStatus('step-phone', result.data.message);
             btn.disabled = false;
             btn.innerText = 'ادامه';
 
@@ -48,7 +47,7 @@ document
         
             case 'otp':
                 authState.token = result.data.token;
-                updateOtpView('register');
+                updateOtpView(result.data.flow || 'register');
                 goStep('step-otp');
                 sendOtp(authState.token);
         }
@@ -481,22 +480,29 @@ function showStatusList(stepId, items, type = 'octo-error')
 
     if (!status) return;
 
-    status.className = type;
+    status.replaceChildren();
 
-    status.innerHTML =
-        '<ul><li>' +
-        items.join('</li><li>') +
-        '</li></ul>';
-    status.className = 'octo-status ' + type;
-}
-function goStep(id){
+    const list = document.createElement('ul');
 
-    document.querySelectorAll('.step').forEach(el=>{
-        el.classList.remove('active');
+    items.forEach((item) => {
+        const listItem = document.createElement('li');
+        listItem.textContent = String(item);
+        list.appendChild(listItem);
     });
 
-    document.getElementById(id).classList.add('active');
+    status.appendChild(list);
+    status.className = 'octo-status ' + type;
+}
+function goStep(id) {
+    const target = document.getElementById(id);
 
+    if (!target) return;
+
+    document.querySelectorAll('.step').forEach((step) => {
+        step.classList.remove('active');
+    });
+
+    target.classList.add('active');
 }
 
 let otpTimer = null;
