@@ -37,7 +37,7 @@
 
 `wp-content/themes/digikala-theme/assets/js/auth.js`
 
-آدرس AJAX از طریق متغیر `octoAuth.ajaxUrl` به اسکریپت داده می‌شود.
+آدرس AJAX و Nonce از طریق متغیر `octoAuth.ajaxUrl` و `octoAuth.nonce` به اسکریپت داده می‌شوند. تمام درخواست‌ها باید فیلد `nonce` را ارسال کنند؛ افزونه آن را پیش از اجرای Handler بررسی می‌کند.
 
 ثبت Actionها در افزونه:
 
@@ -124,6 +124,7 @@ Flowهای معتبر:
 - `inc/security/user_lookup.php`: جست‌وجوی کاربر با شماره
 - `inc/security/validation.php`: اعتبارسنجی ورودی‌ها
 - `inc/security/rate_limit.php`: محدودیت تعداد درخواست‌ها
+- `inc/security/otp_guard.php`: محدودیت تلاش‌های اشتباه برای تأیید OTP
 - `inc/security/ip_guard.php`: مسدودسازی IP
 - `inc/sms/sms-ir.php`: ارتباط با SMS.ir
 - `inc/admin/settings-page.php`: تنظیمات پیامک
@@ -135,7 +136,7 @@ Flowهای معتبر:
 3. حساب موجود بدون رمز: ورود با OTP به همان حساب، بدون ساخت کاربر تکراری.
 4. ورود با OTP برای حساب موجود.
 5. بازیابی رمز و رد کردن کد یا نشست نامعتبر.
-6. انقضای OTP و محدودیت تلاش‌های اشتباه.
+6. انقضای OTP و محدودیت پنج تلاش اشتباه برای هر کد.
 7. ارسال مجدد OTP و محدودیت نرخ درخواست.
 8. بررسی رفتار فرم‌ها در موبایل و دسکتاپ.
 
