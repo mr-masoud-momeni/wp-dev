@@ -96,6 +96,7 @@ function octo_auth_assets()
 
         wp_localize_script('octo-auth', 'octoAuth', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce'   => wp_create_nonce('octo_auth'),
         ]);
     }
 }
